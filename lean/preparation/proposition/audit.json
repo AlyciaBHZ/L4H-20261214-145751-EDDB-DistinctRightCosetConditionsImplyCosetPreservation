@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数二满足下界，指数一和无限指数均在冻结域之外。非正规子群也形成右陪集商集合。",
+      "clause": "group-and-states",
+      "conclusion": "用商类型实现恰好一陪集一状态。更换代表元不会增加状态，群 G 本身的大小不受有限性前提约束。",
+      "definitions": "rightRel 的同类条件对应 Ha = Hb，即 a b⁻¹ ∈ H。商中的单位元代表 H。商集合有限时 Nat.card 就是右陪集数 [G:H]。",
+      "dependencies": "此项用到 Mathlib 的 Group、Subgroup、QuotientGroup.rightRel、Finite 和 Nat.card。",
+      "hypotheses": "Finite 明定右陪集数有限，二的下界包含等号。群和子群的类型给出群运算与子群封闭性。",
+      "nonvacuity": "整数加法群的偶数子群给出恰有两个状态的例子。S₃ 中换位生成的二阶子群给出非正规且指数三的例子。",
+      "quantifiers": "依次全称量化类型 G、群结构、子群 H 及右陪集状态到 G → G 的函数族。每个商类均可由一个 a ∈ G 表示。",
+      "scope_and_credit": "README 第 17 行前两句与 Target 第 7 至 10 行逐字命中。状态及 [G:H] 的含义取自 Ateş 第 2 页引言，m 的范围对应第 29 页推论 6.3 的有限秩情形。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=29",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "基态 H 和所有其他状态都受约束，即使其中某些输出映射相同。",
+      "clause": "output-bijections",
+      "conclusion": "保持论文对输出映射的默认假设。双射只约束集合映射，乘积上的关系由下一条余循环式规定。",
+      "definitions": "Function.Bijective 是单射及满射的合取，θ x 的定义域和值域均为 G。",
+      "dependencies": "输入和输出共用 G，双射性由 Function.Bijective 表达。",
+      "hypotheses": "每一状态有自己的双射，容许不同状态使用同一个映射。",
+      "nonvacuity": "每个状态取恒等映射就满足逐状态双射。",
+      "quantifiers": "每一状态 x 的映射 θ x 都满足双射条件。单射和满射分别涉及该映射的输入和值域。",
+      "scope_and_credit": "README 第 17 行的双射句和 Target 第 11 行逐字命中。Ateş 在第 2 页引言明确说输出总是假定为双射。https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 u = 1 时，第二次输出仍在原状态。代入 u = v = 1 后消去因子可得所有状态输出单位元。",
+      "clause": "cocycle",
+      "conclusion": "Lean 等式与公式 (1) 一致。取起始代表元为 1 可改写为 θ_{Ha}(u) = κ(a)⁻¹κ(au)，用于两种结论的反向联系。",
+      "definitions": "原式先在 Ha 读入 u，再在右乘 u 后的 Hau 读入 v。Lean 用 a * u 的商类作第二个输出的状态，两个输出按此顺序相乘。",
+      "dependencies": "用商构造、群乘法和右陪集在右乘下的相容性。",
+      "hypotheses": "若 Ha = Ha′，右乘 u 得 Hau = Ha′u，两个商类表达式都与代表元选择相容。",
+      "nonvacuity": "恒等输出下，等式两侧都是 uv，即使右乘 u 改变状态也成立。",
+      "quantifiers": "a、u、v 独立遍历 G。每个右陪集有代表元 a，故等式覆盖每个起始状态和每对输入。",
+      "scope_and_credit": "README 第 17 行末句到第 21 行与 Target 第 12 至 15 行逐字命中。对应 Ateş 第 2 页式 (1)，基态公式也见式 (9)。https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰有两个状态时，两种有序取法给出同一个交换等式的两向。状态相异而输出相同时，等式自动成立。",
+      "clause": "pairwise-commutation",
+      "conclusion": "保留推论 6.3 的两两交换前提。固定上游证明仅需其后的共轭成员前提。",
+      "definitions": "θ x (θ y u) 和 θ y (θ x u) 分别是两种复合顺序在 u 处的值。逐点相等给出函数复合相等。",
+      "dependencies": "用函数在输入上的应用和逐点相等与函数相等的等价。",
+      "hypotheses": "状态不等是商类不等。x = y 时两个复合相同，故该限制与对所有状态要求复合可交换等价。",
+      "nonvacuity": "指数至少二保证存在不同状态。逐状态恒等的映射族满足这项条件。",
+      "quantifiers": "任意不同状态 x、y 及任意 u ∈ G 都满足点值等式。",
+      "scope_and_credit": "README 第 22 行的开头和 Target 第 16 行逐字命中。对应 Ateş 第 29 页推论 6.3 关于输出复合的第一项条件。https://arxiv.org/pdf/2612.18299v1#page=29",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 H 正规，所有共轭子群均为 H。若给定 a,b 不同但 Hb = Ha，则这个 b 的成员检验不由此条直接要求。",
+      "clause": "distinct-right-cosets",
+      "conclusion": "逐 b 的蕴含等价于位移属于推论所写的异陪集共轭交集。遗漏的共轭条件可以用 Had = Ha 或 Had ≠ Ha 两种情形补齐。",
+      "definitions": "op b • (H : Set G) 是集合 {h b | h ∈ H}，即 Hb。对 d = θ_{Ha}(u)u⁻¹，b d b⁻¹ ∈ H 等价于 d ∈ b⁻¹Hb。",
+      "dependencies": "用 MulOpposite 的点作用解释集合右乘，并左右乘逆元换算共轭成员关系。",
+      "hypotheses": "不等式比较右陪集本身。若 b′ = h b 且 h ∈ H，则 b′⁻¹ H b′ = b⁻¹ H b，因此测试与代表元选取相容。",
+      "nonvacuity": "指数至少二保证每个状态都有另一个右陪集可供检验。恒等输出的位移为单位元，属于所有共轭子群。",
+      "quantifiers": "对所有 a、u、b ∈ G，只要 Hb ≠ Ha，就检验同一固定状态 Ha 和输入 u 所决定的位移。",
+      "scope_and_credit": "README 第 24 至 25 行和 Target 第 17 至 18 行逐字命中。条件取自 Ateş 第 29 页推论 6.3，Trureturing 的固定定理用它作为唯一额外前提。https://arxiv.org/pdf/2612.18299v1#page=29 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两种情形也覆盖 d = 1、H 正规和 H 的正规核平凡时的输出。",
+      "clause": "normal-core",
+      "conclusion": "Had = Ha 时，陪集相等给出 a d a⁻¹ ∈ H。Had ≠ Ha 时，取 b = ad，由异陪集前提得到 (ad)d(ad)⁻¹ ∈ H，消去因子后同样得到 a d a⁻¹ ∈ H。这样所有共轭成员关系成立。",
+      "definitions": "H.normalCore 是 H 在 G 中所有共轭子群的交集。d ∈ H.normalCore 等价于 ∀ b ∈ G，b d b⁻¹ ∈ H。",
+      "dependencies": "用右陪集相等的成员判据、群消去律及商归纳将代表元证明推广到每个状态。上述步骤对应上游第 22 至 37、47 至 52 行。",
+      "hypotheses": "固定 x = Ha、u 和 d = θ_x(u)u⁻¹。Hb ≠ Ha 的条件由前提给出。Hb = Ha 时，b 与 a 给出同一个共轭子群，故只需检验 a d a⁻¹ ∈ H。",
+      "nonvacuity": "H 的正规核平凡时，结论要求每个输出在每一输入上均等于该输入。S₃ 中换位生成的子群即有平凡正规核。",
+      "quantifiers": "任意状态 x 和任意 u ∈ G 的位移均须在 H.normalCore 中。正规核展开后，测试遍历所有 b ∈ G。",
+      "scope_and_credit": "README 第 5 行末段至第 9 行和 Target 第 19 行逐字命中。全称结论对应 Ateş 第 31 页定理 6.6 的 (H1)，补齐遗漏共轭的证明见 Trureturing。https://arxiv.org/pdf/2612.18299v1#page=31 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u ∈ H 时要求 κ(u) ∈ H。u 在任意其他右陪集时，要求输出仍在同一右陪集。",
+      "clause": "base-coset-preservation",
+      "conclusion": "将正规核结论用于单位元商类，可得 κ(u) ∈ Hu。反向将 κ(a) = h₁a 和 κ(au) = h₂au 代入基态公式，得 θ_{Ha}(u)u⁻¹ = a⁻¹h₁⁻¹h₂a ∈ a⁻¹Ha。结合异陪集条件，即得所有状态的正规核结论。因此原题两种结论的合取保留原问。",
+      "definitions": "κ(u) 是 θ 在单位元状态的输出。op u • (H : Set G) 表示右陪集 Hu，成员关系等价于 κ(u)u⁻¹ ∈ H。",
+      "dependencies": "正向用 H.normalCore_le 及 mem_rightCoset_iff。反向用余循环恒等式、引理 4.2 的换算和异陪集测试。",
+      "hypotheses": "正规核包含于 H，专取 b = 1 即见。反向假定基态保持陪集，用余循环式得到 θ_{Ha}(u) = κ(a)⁻¹κ(au)。",
+      "nonvacuity": "在每个状态取恒等映射满足要求，且有限指数至少二时该条件同时覆盖 H 与 H 之外的输入。",
+      "quantifiers": "输出固定在单位元的商类 H，输入 u 仍遍历 G。因而每个右陪集 Hu 中的各输入都映回其所在陪集。",
+      "scope_and_credit": "README 第 5 行的基态句和 Target 第 20 行逐字命中。结论对应 Ateş 第 8 页引理 4.2(a) 及第 33 页问题 7.3。上游用正规核包含关系给出 Lean 结论。https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=33 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L53",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6db716c4bd6683e34b19fc75bc847b4085ba496529c240f6a01c08fc0f46ccc3",
+  "repository": "lean4human/L4H-20261214-145751-EDDB-DistinctRightCosetConditionsImplyCosetPreservation",
+  "reviewer_operation": "site-review-Ex5A8Yni60OSeWpS-_wmAU-Dz60gnVxuuec6vmIB7N8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结修订 1、提交 59898f8db686cd3d339dfd026fb7923a79012e12 与管理审查坐标一致。冻结 README 第 1、5 至 9、13、17 至 26 行的标题、陈述、来源及假设与业务原稿和登记正文逐字一致。中英文登记文本与原稿相同，登记加有题库学科元数据。冻结 Target 与业务 Target、业务请求和登记中解码后的 Lean 文本逐字节一致，含末尾换行。其 SHA-256 与审查坐标一致。原始 PDF 与 identity.json 的 SHA-256 相符，四件上游快照的文件摘要及 Git blob、业务请求和配套解答的摘要也均与随附坐标相符。\n\n原文在第 33 页第 7 节写作 “Problem 7.3. Is every family satisfying the conditions of Corollary 6.3 coset-preserving (Remark 6.5)? Equivalently, do these conditions imply (H1) of Theorem 6.6?”。原问通过引用指定前提和两种结论。第 2 页引言给出右陪集状态、双射与余循环式，第 8 页引理 4.2(a) 给出基态判据，第 29 页推论 6.3 写出 m = [G:H] ≥ 2、两两交换和异陪集共轭条件，第 31 页定理 6.6 给出正规核定义及 (H1)。冻结版明列有限指数条件，体现推论以 Z^m 表述的有限秩语境。若将原问读作涵盖无限指数，所给上游定理也覆盖该范围。原问题引用定理 6.6 的 (H1) 作为结论，陈述范围止于正规核与右陪集保持。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=29 https://arxiv.org/pdf/2612.18299v1#page=31 https://arxiv.org/pdf/2612.18299v1#page=33\n\n论文首页与 PDF 作者资料均署名 Fırat Ateş，README、登记作者和原题引用的提问者一致。登记的第一项 open-as-of 对应该题在 2026 年 12 月 11 日的第一版中作为问题提出。第二至第六项依次定位状态及余循环、陪集保持、推论前提、计算证据和 (H1)。第 30 页注 6.5 记录所检的合格映射族都保持陪集，部分群的搜索上限是每对群与子群两万族。末项 prior-solution 指向 Trureturing 的固定声明。Blueprint 记载 proved 和 std3，固定 Solution.lean 将异陪集条件直接传给该声明。冻结目标归功及证明确认均限于所给文件中的记载与静态核对。https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=30 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/Blueprint/D5/S3/FiniteGroups/CosetActions/AtesProblem73.md#L13\n\n格式按 Daugherty 猜想 6.2 实际接受的请求核对。同目录回执为 HTTP 200，后续状态为 submitted，披露回执的 accepted 请求摘要与样例去掉 agentDisclosure 后的规范 JSON 摘要一致。此件沿用其双语 reading、逐字证据对、review_scope 及 supported 和 matches 审计字段。",
+  "source_digest": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0",
+  "target_id": "proposition"
+}

@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a group and $H\\le G$ a subgroup of finite index $m=[G:H]\\ge 2$. Take one state $x_{Ha}$ for each right coset $Ha$, and let $X$ be the set of states.",
+      "id": "group-and-states",
+      "lean_fragment": "  ∀ (G : Type*) [Group G] (H : Subgroup G)\n    (θ : Quotient (QuotientGroup.rightRel H) → G → G),\n    Finite (Quotient (QuotientGroup.rightRel H)) →\n    2 ≤ Nat.card (Quotient (QuotientGroup.rightRel H)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each output map $\\theta_x\\colon G\\to G$ is a bijection.",
+      "id": "output-bijections",
+      "lean_fragment": "    (∀ x, Function.Bijective (θ x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family is admissible, meaning that\n$$\n\\theta_{x_{Ha}}(uv)=\\theta_{x_{Ha}}(u)\\,\\theta_{x_{Hau}}(v)\n\\qquad\\text{for all } a,u,v\\in G.\n$$",
+      "id": "cocycle",
+      "lean_fragment": "    (∀ a u v : G,\n      θ (Quotient.mk (QuotientGroup.rightRel H) a) (u * v) =\n        θ (Quotient.mk (QuotientGroup.rightRel H) a) u *\n          θ (Quotient.mk (QuotientGroup.rightRel H) (a * u)) v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the output maps commute pairwise under composition",
+      "id": "pairwise-commutation",
+      "lean_fragment": "    (∀ x y, x ≠ y → ∀ u : G, θ x (θ y u) = θ y (θ x u)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\theta_{x_{Ha}}(u)u^{-1}\\in b^{-1}Hb\n\\qquad\\text{for all } a,u,b\\in G\\text{ with }Hb\\ne Ha.",
+      "id": "distinct-right-cosets",
+      "lean_fragment": "    (∀ a u b : G, op b • (H : Set G) ≠ op a • (H : Set G) →\n      b * (θ (Quotient.mk (QuotientGroup.rightRel H) a) u * u⁻¹) * b⁻¹ ∈ H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, must the family satisfy condition (H1) of Theorem 6.6, namely\n$$\n\\theta_x(u)u^{-1}\\in\\operatorname{core}_G(H)=\\bigcap_{b\\in G} b^{-1}Hb\n\\qquad\\text{for all } x\\in X,\\ u\\in G?\n$$",
+      "id": "normal-core",
+      "lean_fragment": "    (∀ x u, θ x u * u⁻¹ ∈ H.normalCore) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $\\kappa=\\theta_{x_H}$, this asks whether $\\kappa(u)\\in Hu$ for every $u\\in G$.",
+      "id": "base-coset-preservation",
+      "lean_fragment": "      (∀ u : G, θ (Quotient.mk (QuotientGroup.rightRel H) 1) u ∈ op u • (H : Set G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59898f8db686cd3d339dfd026fb7923a79012e12",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition states both formulations of Ateş’s question. It retains the finite index, bijectivity, cocycle and commutation assumptions and concludes both normal core membership for every output displacement and preservation of each right coset by the output at the identity state.",
+      "credit": "Fırat Ateş posed Problem 7.3 and reported computations supporting coset preservation in Remark 6.5. Trureturing supplied the Lean proof of a stronger implication that uses the distinct right coset condition alone.",
+      "motivation": "The paper studies when imposing commutators on coset generators leaves the original group embedded in the resulting Zappa–Szép product. Its commutator criterion gives a conjugate subgroup test at every coset other than the state being tested. Problem 7.3 asks whether this criterion also gives the normal core condition used in the construction of abelian right factors.",
+      "statement": "Under the assumptions below, must the family preserve the right cosets? Writing $\\kappa=\\theta_{x_H}$, this asks whether $\\kappa(u)\\in Hu$ for every $u\\in G$. Equivalently, must the family satisfy condition (H1) of Theorem 6.6, namely\n$$\n\\theta_x(u)u^{-1}\\in\\operatorname{core}_G(H)=\\bigcap_{b\\in G} b^{-1}Hb\n\\qquad\\text{for all } x\\in X,\\ u\\in G?\n$$",
+      "title": "Ateş’s question on right coset preservation by output maps"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题陈述了 Ateş 问题的两种表述。命题保留有限指数、双射、余循环和两两交换假设，并同时要求每个输出位移属于正规核以及单位元状态的输出保持各右陪集。",
+      "credit": "Fırat Ateş 提出问题七点三，并在注六点五报告支持陪集保持的计算结果。Trureturing 给出较强蕴含的 Lean 证明，仅用不同右陪集条件即可得到结论。",
+      "motivation": "论文研究对陪集生成元施加交换关系时，原群何时仍嵌入所得的 Zappa–Szép 积。推论中的共轭子群条件覆盖本状态以外的各右陪集。问题七点三询问这些条件能否推出论文构造阿贝尔右因子时所用的正规核条件。",
+      "statement": "在下列假设下，这族映射是否必然保持右陪集？记 $\\kappa=\\theta_{x_H}$，即问对每个 $u\\in G$ 是否都有 $\\kappa(u)\\in Hu$。等价地，这族映射是否必然满足定理 6.6 的条件（H1），即\n$$\n\\theta_x(u)u^{-1}\\in\\operatorname{core}_G(H)=\\bigcap_{b\\in G} b^{-1}Hb\n\\qquad\\text{对所有 } x\\in X,\\ u\\in G?\n$$",
+      "title": "Ateş 关于输出映射保持右陪集的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-145751-EDDB-DistinctRightCosetConditionsImplyCosetPreservation",
+  "review_scope": {
+    "boundary_cases": "指数二包含在题域内。H 正规时，每个共轭子群都等于 H。H 非正规时，共轭子群可随陪集变化。上游论证还适用于指数一和无限指数。指数一时所有共轭子群都是 G，无须调用不同右陪集的前提。",
+    "correspondence": {
+      "conclusion": "对每一状态和输入，输出位移都属于正规核。同时对每个 u，状态 H 的输出属于 Hu。前者立即给出后者，后者在原题前提下经引理 4.2 和不同右陪集条件给出前者。https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=31 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "correspondence": "对代表元 a 的输出位移 d，右陪集条件 Hb ≠ Ha 至多留下该状态代表的一个共轭子群待检。若 Had = Ha，由陪集相等得 a d a⁻¹ ∈ H。若 Had ≠ Ha，取 b = ad，假设给出 (ad)d(ad)⁻¹ = a d a⁻¹ ∈ H。任何同陪集代表给出同一个共轭子群。取遍商类即得正规核结论，并在单位元状态使用正规核包含于 H 得到陪集保持。https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L22",
+      "definitions": "每个右陪集 Ha 对应一个状态，状态 x_H 是单位元所在陪集。余循环式采用右乘后的状态 Hau。正规核是所有 b⁻¹Hb 的交集。冻结目标分别以右陪集商类型、代表元 a * u 的商类、单位元的商类和 H.normalCore 表示。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=31",
+      "hypotheses": "冻结目标量化任意群、有限指数至少为二的子群及右陪集上的函数族。逐状态要求双射，对所有三元组 a、u、v 要求余循环式，对不同状态要求输出复合可交换，对所有 a、u 及满足 Hb ≠ Ha 的 b 要求位移属于 b⁻¹Hb。推论 6.3 将 m 写作 [G:H] ≥ 2，并在其有限秩自由阿贝尔右因子的语境下使用 m。https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=29",
+      "reviewer": "site-review-Ex5A8Yni60OSeWpS-_wmAU-Dz60gnVxuuec6vmIB7N8",
+      "scope": "逐字证据取自冻结英文 README 题目区和冻结 Target。双语登记正文、参考文献及先前贡献与业务原稿交叉核对。原论文第一版的问题、计算证据与固定 Trureturing 解答各按出处记录。实施件采用静态核对，结论覆盖固定 Lean 文本中的接口和证明推理。",
+      "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv:2612.18299v1，2026 年 12 月 11 日，第 7 节问题 7.3，印刷页与 PDF 页均为 33。冻结 README 第 5 至 9 行展开原问的两种表述，第 13 行给出出处。https://arxiv.org/pdf/2612.18299v1#page=33"
+    },
+    "dependencies": "冻结目标导入 Mathlib。右陪集商、乘法反向类型的点作用及 Subgroup.normalCore 用来陈述目标。附带 Solution.lean 固定 Trureturing 提交 b0a0922e8f7ac7633accb1c3c1a2d423ed538588，把最后一项前提交给 problem7_3。上游定理用右陪集等式和群运算补出遗漏的成员关系。",
+    "domains": "G 可为无限群。冻结题面的有限性仅约束右陪集集合。H 可以是非正规子群，输出映射为集合上的双射，右陪集代表的选取没有附加条件。",
+    "nonvacuity": "取整数加法群及其偶数子群，每个状态的输出均为恒等映射。右陪集恰有两个，输出均为双射，余循环式成立，输出复合可交换，位移恒为零。取三个元素上的对称群 S₃ 及一个换位生成的二阶子群也可给出非正规子群的例子，此时指数为三。",
+    "preparer": "site-publication-59898f8db686cd3d339dfd026fb7923a79012e12",
+    "reviewer": "site-review-Ex5A8Yni60OSeWpS-_wmAU-Dz60gnVxuuec6vmIB7N8",
+    "source_sha256": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0",
+    "target_digest": "b56646e77c830e41f11cf755ad6805af7da1a83b750242c3cd3cc6ae1d625c32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fırat Ateş"
+    ],
+    "locator": "Page thirty-three, section seven, problem seven dot three. 第三十三页，第七节，问题七点三。",
+    "path": "README.md",
+    "prior_credit": "Fırat Ateş posed the question and reported computational evidence. Trureturing later proved that the distinct right coset condition alone forces every output displacement into the normal core, which also gives right coset preservation. Fırat Ateş 提出此问并报告了计算证据。Trureturing 随后证明，异于本状态的右陪集所给出的共轭子群条件已足以使所有输出位移落在正规核中，从而推出右陪集保持。",
+    "revision": "59898f8db686cd3d339dfd026fb7923a79012e12",
+    "sha256": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0"
+  },
+  "source_digest": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0",
+  "sources": {
+    "README.md": {
+      "sha256": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MulOpposite\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G] (H : Subgroup G)\n    (θ : Quotient (QuotientGroup.rightRel H) → G → G),\n    Finite (Quotient (QuotientGroup.rightRel H)) →\n    2 ≤ Nat.card (Quotient (QuotientGroup.rightRel H)) →\n    (∀ x, Function.Bijective (θ x)) →\n    (∀ a u v : G,\n      θ (Quotient.mk (QuotientGroup.rightRel H) a) (u * v) =\n        θ (Quotient.mk (QuotientGroup.rightRel H) a) u *\n          θ (Quotient.mk (QuotientGroup.rightRel H) (a * u)) v) →\n    (∀ x y, x ≠ y → ∀ u : G, θ x (θ y u) = θ y (θ x u)) →\n    (∀ a u b : G, op b • (H : Set G) ≠ op a • (H : Set G) →\n      b * (θ (Quotient.mk (QuotientGroup.rightRel H) a) u * u⁻¹) * b⁻¹ ∈ H) →\n    (∀ x u, θ x u * u⁻¹ ∈ H.normalCore) ∧\n      (∀ u : G, θ (Quotient.mk (QuotientGroup.rightRel H) 1) u ∈ op u • (H : Set G))\n",
+    "state": "preparing",
+    "target_digest": "b56646e77c830e41f11cf755ad6805af7da1a83b750242c3cd3cc6ae1d625c32"
+  },
+  "target_id": "proposition"
+}
