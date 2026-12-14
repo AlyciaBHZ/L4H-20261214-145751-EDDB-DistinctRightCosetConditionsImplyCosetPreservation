@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-145751-EDDB-DistinctRightCosetConditionsImplyCosetPreservation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b56646e77c830e41f11cf755ad6805af7da1a83b750242c3cd3cc6ae1d625c32",
+      "source": {
+        "revision": "59898f8db686cd3d339dfd026fb7923a79012e12",
+        "path": "README.md",
+        "sha256": "ee9fdc8d9e1f0e99c86b1197e3341fe747b2695d95611100578f81773173f2f0",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Page thirty-three, section seven, problem seven dot three. 第三十三页，第七节，问题七点三。",
+        "prior_credit": "Fırat Ateş posed the question and reported computational evidence. Trureturing later proved that the distinct right coset condition alone forces every output displacement into the normal core, which also gives right coset preservation. Fırat Ateş 提出此问并报告了计算证据。Trureturing 随后证明，异于本状态的右陪集所给出的共轭子群条件已足以使所有输出位移落在正规核中，从而推出右陪集保持。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Under the assumptions below, must the family preserve the right cosets? Writing $\\kappa=\\theta_{x_H}$, this asks whether $\\kappa(u)\\in Hu$ for every $u\\in G$. Equivalently, must the family satisfy condition (H1) of Theorem 6.6, namely\n$$\n\\theta_x(u)u^{-1}\\in\\operatorname{core}_G(H)=\\bigcap_{b\\in G} b^{-1}Hb\n\\qquad\\text{for all } x\\in X,\\ u\\in G?\n$$",
+          "title": "Ateş’s question on right coset preservation by output maps",
+          "value": "This implication establishes the normal core condition used to analyze abelian right factors in the paper."
+        },
+        "zh": {
+          "statement": "在下列假设下，这族映射是否必然保持右陪集？记 $\\kappa=\\theta_{x_H}$，即问对每个 $u\\in G$ 是否都有 $\\kappa(u)\\in Hu$。等价地，这族映射是否必然满足定理 6.6 的条件（H1），即\n$$\n\\theta_x(u)u^{-1}\\in\\operatorname{core}_G(H)=\\bigcap_{b\\in G} b^{-1}Hb\n\\qquad\\text{对所有 } x\\in X,\\ u\\in G?\n$$",
+          "title": "Ateş 关于输出映射保持右陪集的问题",
+          "value": "这一蕴含给出论文分析阿贝尔右因子时所用的正规核条件。"
+        }
+      }
+    }
+  }
 }
